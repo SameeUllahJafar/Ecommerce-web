@@ -1,0 +1,119 @@
+<div class="order-totals-container order-totals-enhanced">
+  <h2>Order Summary</h2>
+  <p>Shipping costs will be added depending on choices made during checkout.</p>
+
+  @if (basketTotals$ | async; as totals) {
+    @if (totals.subTotal === 0) {
+      <!-- 🛒 Empty Basket Message -->
+      <div class="empty-message text-center mt-4">
+        <img
+          src="assets/empty-cart.png"
+          alt="Empty Basket"
+          class="empty-basket-img mb-3"
+        />
+        <h4 class="empty-title">Your Basket is Empty</h4>
+        <p class="empty-text mb-4">
+          Looks like you haven't added any items yet. <br />
+          Start shopping and fill your basket!
+        </p>
+        <button class="btn-continue-shopping" routerLink="/shop">
+          <i class="fas fa-arrow-left me-2"></i>
+          Continue Shopping
+        </button>
+      </div>
+    } @else {
+      <!-- 🧾 Basket Summary -->
+      <ul class="totals-list">
+        <li>
+          <span class="label">Subtotal</span>
+          <span class="value">{{ totals.subTotal | currency:'USD' }}</span>
+        </li>
+        <li>
+          <span class="label">Shipping</span>
+          <span class="value">{{ totals.shipping | currency:'USD' }}</span>
+        </li>
+        <li>
+          <span class="label">Total</span>
+          <span class="value">{{ totals.total | currency:'USD' }}</span>
+        </li>
+      </ul>
+
+      <div *ngIf="totals.discount > 0" class="discount-row text-success mt-2 mb-2 d-flex justify-content-between">
+        <span class="label">Discount</span>
+        <span class="value">-{{ totals.discount | currency:'USD' }}</span>
+      </div>
+
+      <!-- 🎟️ Coupon Selection -->
+      <div class="coupon-section mt-4 pt-3 border-top">
+        <label for="coupon" class="form-label d-flex align-items-center">
+          <i class="fas fa-ticket-alt me-2 text-primary"></i>
+          Have a coupon?
+        </label>
+        
+        <div *ngIf="basket$ | async as basket" class="mt-2">
+          <!-- Applied Coupon -->
+          <div *ngIf="basket.couponCode" class="applied-coupon d-flex align-items-center justify-content-between p-2 mb-2 rounded bg-light border border-primary">
+            <div class="d-flex align-items-center">
+              <span class="badge bg-primary me-2">{{ basket.couponCode }}</span>
+              <span class="small text-muted">Applied</span>
+            </div>
+            <button (click)="removeCoupon()" class="btn btn-sm btn-outline-danger border-0">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <!-- Coupon Input -->
+          <div *ngIf="!basket.couponCode" class="input-group">
+            <input 
+              type="text" 
+              class="form-control form-control-sm" 
+              id="coupon" 
+              placeholder="Enter code" 
+              [(ngModel)]="couponCode"
+              (keyup.enter)="applyCoupon()"
+            >
+            <button 
+              class="btn btn-primary btn-sm" 
+              type="button" 
+              (click)="applyCoupon()"
+              [disabled]="!couponCode"
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🚚 Shipping Progress -->
+      @if (!hasFreeShipping(totals) && totals.subTotal > 0) {
+        <div class="shipping-progress">
+          <div class="progress-label">
+            <span>Free Shipping Progress</span>
+            <span>{{ getFreeShippingAmount(totals) | currency:'USD' }} to go</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="getShippingProgress(totals)"></div>
+          </div>
+        </div>
+      }
+    }
+  } @else {
+    <!-- 🛒 Fallback for No Basket at All -->
+    <div class="empty-message text-center mt-4">
+      <img
+        src="assets/empty-cart.png"
+        alt="Empty Basket"
+        class="empty-basket-img mb-3 img-fluid"
+      />
+      <h4 class="empty-title">Your Basket is Empty</h4>
+      <p class="empty-text mb-4">
+        Looks like you haven't added any items yet. <br />
+        Start shopping and fill your basket!
+      </p>
+      <button class="btn-continue-shopping" routerLink="/">
+        <i class="fas fa-arrow-left me-2"></i>
+        Continue Shopping
+      </button>
+    </div>
+  }
+</div>

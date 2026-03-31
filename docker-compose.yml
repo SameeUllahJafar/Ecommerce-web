@@ -1,0 +1,52 @@
+services:
+  ecommerce.api:
+    build:
+      context: ./Ecommerce.API
+      dockerfile: Dockerfile
+      network: host
+    restart: always
+    container_name: ecommerce.api
+    ports:
+      # Host:Container
+      # Changed host ports to avoid conflicts on machines that already use 8080/8081
+      - "8082:8080"
+      - "8083:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - ecommerce.database
+      - cache
+
+  ecommerce.database:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    user: "0:0"
+    restart: always
+    container_name: mssql.db
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "StrongP@ssw0rd123!"
+    volumes:
+      - mssql-data:/var/opt/mssql/data
+
+  cache:
+    image: redis
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  ecommerce.client:
+    build:
+      context: ./Ecommerce.Client
+      dockerfile: Dockerfile
+      network: host
+    container_name: ecommerce.client
+    ports:
+      - "4200:4200"
+    depends_on:
+      - ecommerce.api
+
+volumes:
+  mssql-data:

@@ -1,0 +1,260 @@
+.stepper-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.stepper-header {
+  margin-bottom: 2rem;
+}
+
+.stepper-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  cursor: pointer;
+}
+
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.step-content {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.step-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.step-connector {
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 16px);
+  right: -50%;
+  height: 1px;
+  background: var(--border-color);
+  z-index: 0;
+  transition: background-color 0.2s ease;
+}
+
+/* Active step styling */
+.step.active .step-circle {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: white;
+}
+
+.step.active .step-label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Completed step styling */
+.step.completed .step-circle {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.step.completed .step-label {
+  color: #10b981;
+  font-weight: 500;
+}
+
+.step.completed .step-connector {
+  background: #10b981;
+}
+
+/* Error step styling */
+.step.error .step-circle {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: white;
+}
+
+.step.error .step-label {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.step.error .step-connector {
+  background: var(--danger);
+}
+
+/* Pending step styling */
+.step.pending .step-circle {
+  background: var(--bg-primary);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.step.pending .step-label {
+  color: var(--text-secondary);
+}
+
+
+/* Stepper Content */
+.stepper-content {
+  width: 100%;
+  margin: 1.5rem 0;
+  min-height: 200px;
+}
+
+/* Stepper Actions */
+.stepper-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+.btn {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+ 
+  i {
+    font-size: 0.875rem;
+  }
+ 
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-secondary {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  color: white;
+  border-color: var(--brand-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--brand-primary-dark);
+  }
+}
+
+.btn-success {
+  background: #10b981;
+  color: white;
+  border-color: #10b981;
+
+  &:hover:not(:disabled) {
+    background: #059669;
+  }
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .stepper-steps {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .step {
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .step-connector {
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: auto;
+    width: 1px;
+    height: 1.5rem;
+    transform: translateX(-50%);
+  }
+
+  .step-circle {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .step-label {
+    text-align: left;
+    margin: 0;
+  }
+
+  .stepper-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .stepper-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .stepper-content {
+    margin: 1rem 0;
+    min-height: 150px;
+  }
+
+  .step-label {
+    font-size: 0.6875rem;
+  }
+
+  .step-circle {
+    width: 28px;
+    height: 28px;
+
+    .step-content {
+      font-size: 0.6875rem;
+    }
+  }
+}

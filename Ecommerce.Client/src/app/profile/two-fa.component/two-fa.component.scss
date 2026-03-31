@@ -1,0 +1,274 @@
+// Core Variables (using theme-aware CSS variables)
+$primary-color: var(--brand-primary);
+$bg-card: var(--bg-primary);
+$bg-alt: var(--bg-secondary);
+$text-main: var(--text-primary);
+$text-secondary: var(--text-secondary);
+$border-color: var(--border-color);
+$success-color: #10b981;
+$danger-color: #ef4444;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.two-fa-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.two-fa-card {
+    background: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+    @media (max-width: 768px) {
+        padding: 1.5rem;
+    }
+}
+
+// Header Section
+.header-section {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    .icon-wrapper {
+        width: 64px;
+        height: 64px;
+        background: var(--bg-secondary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: $text-secondary;
+        border: 2px solid $border-color;
+        transition: all 0.3s ease;
+
+        i {
+            font-size: 1.5rem;
+        }
+
+        &.enabled {
+            background: rgba($success-color, 0.1);
+            color: $success-color;
+            border-color: rgba($success-color, 0.3);
+            box-shadow: 0 0 20px rgba($success-color, 0.1);
+        }
+    }
+
+    h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: $text-main;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .subtitle {
+        color: $text-secondary;
+        font-size: 1rem;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+// Status Section
+.status-section {
+    margin-bottom: 2.5rem;
+
+    .status-card {
+        background: $bg-alt;
+        border: 1px solid $border-color;
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        transition: all 0.3s ease;
+
+        &.active {
+            border-color: rgba($success-color, 0.2);
+            background: rgba($success-color, 0.03);
+        }
+
+        .status-indicator {
+            flex-shrink: 0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            background: rgba($danger-color, 0.1);
+            color: $danger-color;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+
+            &.enabled {
+                background: rgba($success-color, 0.1);
+                color: $success-color;
+            }
+        }
+
+        .status-message {
+            color: $text-main;
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+    }
+}
+
+// Action Section
+.action-section {
+    margin-bottom: 3.5rem;
+    text-align: center;
+
+    .toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+        &.btn-enable {
+            background: var(--brand-primary);
+            color: white;
+
+            &:hover {
+                background: darken(#5624d0, 5%);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(86, 36, 208, 0.3);
+            }
+        }
+
+        &.btn-disable {
+            background: $bg-card;
+            border: 2px solid $danger-color;
+            color: $danger-color;
+
+            &:hover {
+                background: rgba($danger-color, 0.05);
+                transform: translateY(-2px);
+            }
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+    }
+}
+
+// Benefits Section
+.benefits-section {
+    margin-bottom: 2.5rem;
+
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $text-main;
+        margin-bottom: 2rem;
+
+        i {
+            color: var(--brand-primary);
+        }
+    }
+
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .benefit-item {
+        display: flex;
+        gap: 1.25rem;
+        padding: 1.25rem;
+        background: $bg-alt;
+        border: 1px solid $border-color;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-color: var(--brand-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            background: rgba(86, 36, 208, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-primary);
+
+            i {
+                font-size: 1.25rem;
+            }
+        }
+
+        .benefit-content {
+            flex: 1;
+
+            h4 {
+                font-size: 1rem;
+                font-weight: 600;
+                color: $text-main;
+                margin: 0 0 0.5rem;
+            }
+
+            p {
+                font-size: 0.875rem;
+                color: $text-secondary;
+                margin: 0;
+                line-height: 1.6;
+            }
+        }
+    }
+}
+
+// Info Banner
+.info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 8px;
+    color: #f59e0b;
+
+    i {
+        font-size: 1.25rem;
+        margin-top: 0.125rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+}
