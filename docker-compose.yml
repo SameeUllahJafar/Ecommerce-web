@@ -7,11 +7,10 @@ services:
     container_name: ecommerce.api
     ports:
       # Host:Container
-      - "8080:8080"
-      - "8083:8081"
+      - "9092:9092"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=http://0.0.0.0:8080
+      - ASPNETCORE_URLS=http://0.0.0.0:9092
       - ConnectionStrings__DefaultConnection=Server=ecommerce.database,1433;Database=EcommerceDb;User Id=sa;Password=StrongP@ssw0rd123!;TrustServerCertificate=True;
       - ConnectionStrings__Redis=cache:6379
     depends_on:
