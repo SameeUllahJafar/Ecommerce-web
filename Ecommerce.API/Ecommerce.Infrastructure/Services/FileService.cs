@@ -10,8 +10,19 @@ namespace Ecommerce.Infrastructure.Services
         public FileService(IWebHostEnvironment env)
         {
             _env = env;
-            _imagesRootPath = Path.Combine(_env.WebRootPath, FileSettings.ImagesPath);
+
+            // Fallback to ContentRootPath if WebRootPath is null
+            var root = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
+
+            _imagesRootPath = Path.Combine(root, FileSettings.ImagesPath);
+
+            // Optional: Ensure the directory exists immediately
+            if (!Directory.Exists(_imagesRootPath))
+            {
+                Directory.CreateDirectory(_imagesRootPath);
+            }
         }
+
 
         public async Task<string> SaveFileAsync(IFormFile file, string folder)
         {
