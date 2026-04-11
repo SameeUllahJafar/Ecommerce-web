@@ -42,7 +42,7 @@ namespace Ecommerce.API.Extensions
                 options.AddPolicy("AllowAngularApp", policy =>
                 {
                     policy
-                        .WithOrigins("http://localhost:4200", "https://localhost:4200", "http://tasaqolliui.runasp.net", "https://tasaqolliui.runasp.net")
+                        .WithOrigins("http://localhost:4200", "https://localhost:4200", "http://tasaqolliui.runasp.net", "https://tasaqolliui.runasp.net", "https://eshop.codingwerx.com", "http://eshop.codingwerx.com")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();
