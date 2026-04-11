@@ -6,7 +6,6 @@ services:
     restart: always
     container_name: ecommerce.api
     ports:
-      # Host:Container
       - "9092:9092"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
@@ -14,8 +13,10 @@ services:
       - ConnectionStrings__DefaultConnection=Server=ecommerce.database,1433;Database=EcommerceDb;User Id=sa;Password=StrongP@ssw0rd123!;TrustServerCertificate=True;
       - ConnectionStrings__Redis=cache:6379
     depends_on:
-      - ecommerce.database
-      - cache
+      ecommerce.database:
+        condition: service_healthy
+      cache:
+        condition: service_started
 
   ecommerce.database:
     image: mcr.microsoft.com/mssql/server:2025-latest
@@ -29,6 +30,12 @@ services:
       MSSQL_SA_PASSWORD: "StrongP@ssw0rd123!"
     volumes:
       - mssql-data:/var/opt/mssql/data
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "StrongP@ssw0rd123!", "-Q", "SELECT 1", "-No"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
 
   cache:
     image: redis
